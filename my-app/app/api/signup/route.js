@@ -18,10 +18,10 @@ export async function POST(req) {
       )
     }
 
-    // Hash password
-    const hashedPassword = await bcrypt.hash(password, 10)
-  <i class="fa fa-comment" aria-hidden="true"></i>
-    // Insert user
+  // Hash password
+  const hashedPassword = await bcrypt.hash(password, 10)
+
+  // Insert user
     await pool.query(
       "INSERT INTO users (username, email, password) VALUES ($1, $2, $3)",
       [username, email, hashedPassword]
